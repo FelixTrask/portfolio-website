@@ -255,7 +255,7 @@ export default function App() {
             Hello, and welcome to my website! I'm a high school student in NoVa who loves to make/hack/learn cool stuff. If I'm not doing any of those, you'll probably find me either rowing crew, at a climbing gym or playing ultimate frisbee with my friends.
             <br /><br />
             I love coding, and some of my skills include{' '}
-            <span className="bg-gradient-to-r from-pink-500 via-blue-600 to-indigo-400 inline-block text-transparent bg-clip-text">
+            <span className="inline-block bg-gradient-to-r from-pink-500 via-blue-600 to-indigo-400 bg-clip-text text-transparent">
               Python, C, C++, Java, MIPS, HTML, CSS, JavaScript, and React.
             </span>
           </p>
