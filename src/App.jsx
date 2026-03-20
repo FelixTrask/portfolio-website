@@ -256,7 +256,7 @@ export default function App() {
             <br /><br />
             I love coding, and some of my skills include{' '}
             <span className="bg-gradient-to-r from-pink-500 via-blue-600 to-indigo-400 inline-block text-transparent bg-clip-text">
-              Python, C++, HTML, CSS, JavaScript, React, and Node.js.
+              Python, C, C++, Java, MIPS, HTML, CSS, JavaScript, and React.
             </span>
           </p>
         </section>
