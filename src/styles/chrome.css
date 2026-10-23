@@ -1,0 +1,347 @@
+/* ───────────── Taskbar (top) ───────────── */
+.taskbar {
+  position: fixed;
+  z-index: 60;
+  inset: 0 0 auto 0;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 10px 0 6px;
+  color: #fff;
+  font-size: 0.88rem;
+  background: linear-gradient(180deg, #4d525b 0%, #262a31 48%, #0f1114 52%, #1e2228 100%);
+  border-bottom: 1px solid #000;
+}
+
+.taskbar__left,
+.taskbar__tray {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+}
+
+.taskbar__brand {
+  padding: 0 12px 0 8px;
+  border: 0;
+  background: none;
+  font-family: var(--font-goth);
+  font-size: 1.55rem;
+  line-height: 1;
+  color: #d4ff3a;
+  white-space: nowrap;
+}
+
+.taskbar__nav {
+  display: flex;
+  gap: 2px;
+}
+
+.taskbar__nav button,
+.tray__btn {
+  height: 32px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 3px;
+  background: none;
+  color: #fff;
+  transition: background 0.12s ease;
+}
+
+.taskbar__nav button:hover,
+.tray__btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.taskbar__nav button.is-active {
+  color: #d4ff3a;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+.tray__info {
+  padding: 0 8px;
+  white-space: nowrap;
+  color: #e6e1e8;
+  font-variant-numeric: tabular-nums;
+}
+
+.tray__btn {
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+/* ───────────── Start orb & menu ───────────── */
+.start {
+  position: relative;
+  height: 44px;
+  width: 48px;
+}
+
+.start__orb {
+  position: absolute;
+  top: 2px;
+  left: 4px;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1.5px solid #000;
+  background: radial-gradient(circle at 50% 120%, #f7ffd6 0%, rgba(240, 255, 190, 0) 55%),
+    radial-gradient(circle at 50% 45%, #e4ff6e 0%, #b9e61c 65%, #7fa50a 100%);
+}
+
+.start__orb::before {
+  content: '';
+  position: absolute;
+  inset: 2px 7px 52% 7px;
+  border-radius: 50% 50% 45% 45% / 70% 70% 30% 30%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.1));
+}
+
+.start__orb:hover,
+.start__orb.is-open {
+  filter: brightness(1.15);
+}
+
+.start__glyph {
+  position: relative;
+  font-family: var(--font-goth);
+  font-size: 1.4rem;
+  line-height: 1;
+  color: #121114;
+}
+
+.start__menu {
+  position: absolute;
+  top: 48px;
+  left: 4px;
+  width: min(360px, calc(100vw - 16px));
+  padding: 14px;
+  border-radius: 4px;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1.5px solid var(--ink);
+  box-shadow: 6px 6px 0 var(--pop-shadow);
+}
+
+.start__head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 12px;
+}
+
+.start__head strong {
+  display: block;
+}
+
+.start__head span {
+  font-size: 0.85rem;
+  color: var(--ink-3);
+}
+
+.start__avatar {
+  width: 44px;
+  height: 44px;
+  border: 1.5px solid var(--ink);
+  background: #fff;
+}
+
+.start__cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.start__left button,
+.start__right a,
+.start__right button {
+  display: block;
+  width: 100%;
+  padding: 5px 8px;
+  border: 0;
+  border-radius: 3px;
+  background: none;
+  text-align: left;
+  font-size: 0.92rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.start__left button:hover,
+.start__right a:hover,
+.start__right button:hover {
+  background: var(--lime);
+  color: #121114;
+}
+
+.start__foot {
+  margin-top: 10px;
+  font-size: 0.82rem;
+  color: var(--ink-3);
+}
+
+/* ───────────── Balloon tips ───────────── */
+.toasts {
+  position: fixed;
+  z-index: 70;
+  right: 16px;
+  bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: min(320px, calc(100vw - 32px));
+  pointer-events: none;
+}
+
+.toast {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 10px 10px 12px 14px;
+  border-radius: 4px;
+  color: #121114;
+  background: #fff8c9;
+  border: 1.5px solid #121114;
+  box-shadow: 4px 4px 0 #121114;
+  pointer-events: auto;
+}
+
+.toast__body {
+  flex: 1;
+  min-width: 0;
+}
+
+.toast__body strong {
+  font-size: 0.95rem;
+}
+
+.toast__body p {
+  font-size: 0.88rem;
+  line-height: 1.4;
+  color: #3f3644;
+}
+
+.toast__close {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: none;
+  font-size: 1.1rem;
+  line-height: 1;
+  color: #3f3644;
+}
+
+.toast__close:hover {
+  background: #121114;
+  color: #fff;
+}
+
+/* ───────────── Windows: brushed chrome ───────────── */
+.window {
+  display: flex;
+  flex-direction: column;
+  border: 1.5px solid #121114;
+  border-radius: 8px 8px 2px 2px;
+  overflow: hidden;
+  background: #121114;
+  box-shadow: 8px 8px 0 var(--pop-shadow);
+}
+
+.window.is-shaking {
+  animation: shake 0.28s ease;
+}
+
+@keyframes shake {
+  25% { transform: translateX(-8px); }
+  50% { transform: translateX(7px); }
+  75% { transform: translateX(-4px); }
+}
+
+.window__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: 34px;
+  padding: 0 8px 0 12px;
+  color: #121114;
+  background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0) 0 2px, rgba(255, 255, 255, 0.35) 2px 3px),
+    linear-gradient(180deg, #f6f7f9 0%, #d9dde2 50%, #c3c9d0 51%, #e3e6ea 100%);
+  border-bottom: 1.5px solid #121114;
+}
+
+.window__title {
+  min-width: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.window__caps {
+  display: flex;
+  gap: 6px;
+}
+
+.cap {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1.5px solid #121114;
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1;
+  color: #121114;
+}
+
+.cap--min {
+  background: radial-gradient(circle at 50% 30%, #f3ffc4, #d4ff3a 70%);
+}
+
+.cap--close {
+  background: radial-gradient(circle at 50% 30%, #ffd0e7, #ff4fa3 70%);
+}
+
+.cap:hover {
+  filter: brightness(1.1);
+}
+
+.window__body {
+  position: relative;
+  background: var(--paper);
+}
+
+/* ───────────── Responsive chrome ───────────── */
+@media (max-width: 900px) {
+  .taskbar__nav {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .tray__weather {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .tray__btn--sound {
+    display: none;
+  }
+
+  .tray__info {
+    padding: 0 4px;
+    font-size: 0.8rem;
+  }
+}
