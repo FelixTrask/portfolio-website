@@ -1,14 +1,101 @@
 /* src/index.css */
-@import url("https://fonts.googleapis.com/css2?family=Roboto&display=swap");
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --font-roboto: "Roboto", sans-serif;
+/* Theme tokens: space-separated RGB so Tailwind can apply alpha.
+   "Aluminum + Pacific". See DESIGN.md. */
+:root,
+[data-theme='light'] {
+  --bg: 245 245 247; /* #F5F5F7 aluminum */
+  --surface: 255 255 255; /* #FFFFFF */
+  --fg: 29 29 31; /* #1D1D1F graphite */
+  --muted: 110 110 115; /* #6E6E73 */
+  --accent: 11 122 102; /* #0B7A66 pacific */
+  --accent-ink: 11 122 102;
+  --on-accent: 255 255 255;
+  color-scheme: light;
 }
 
-body {
-  font-family: var(--font-roboto);
+[data-theme='dark'] {
+  --bg: 28 28 30; /* #1C1C1E graphite */
+  --surface: 44 44 46; /* #2C2C2E */
+  --fg: 245 245 247; /* #F5F5F7 */
+  --muted: 161 161 166; /* #A1A1A6 */
+  --accent: 60 201 174; /* #3CC9AE */
+  --accent-ink: 60 201 174;
+  --on-accent: 11 31 27; /* #0B1F1B */
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-bg font-sans text-fg antialiased;
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    letter-spacing: -0.005em;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  section[id] {
+    scroll-margin-top: 3rem;
+  }
+
+  ::selection {
+    @apply bg-accent text-on-accent;
+  }
+
+  :focus-visible {
+    @apply outline outline-2 outline-offset-4 outline-accent;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* Links are the accent colour: accent always means "you can act on this". */
+  .link {
+    @apply inline-flex items-baseline gap-1 font-semibold text-accent-ink underline-offset-4 hover:underline;
+  }
+
+  /* Pill buttons. They give way slightly when pressed, like a physical key. */
+  .btn {
+    @apply inline-flex select-none items-center justify-center gap-2 rounded-full px-5 py-2.5 text-[15px] font-semibold transition-[transform,background-color,color,opacity] duration-150 active:scale-[0.96] disabled:pointer-events-none disabled:opacity-40;
+  }
+  .btn-primary {
+    @apply btn bg-accent text-on-accent hover:bg-accent/90;
+  }
+  .btn-plain {
+    @apply btn bg-fg/[0.06] text-fg hover:bg-fg/[0.1];
+  }
+
+  /* Big tiles: the one place with a large radius, so it reads as a layer. */
+  .tile {
+    @apply rounded-[28px] bg-surface;
+  }
+
+  .pixelated {
+    image-rendering: pixelated;
+  }
 }
