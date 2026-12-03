@@ -31,6 +31,7 @@ export const interests = [
 ];
 
 // `repo` is "owner/name", used to pull live stars and language from the GitHub API.
+// `private: true` hides the source link (and skips the API call) until the repo is public.
 // `notes` is optional: a few sentences on what I did or learned. Shown only when filled in.
 export const projects = [
   {
@@ -41,6 +42,7 @@ export const projects = [
     tags: ['Augmented reality', 'Museum', 'Prototype'],
     repo: 'FelixTrask/arproject',
     link: 'https://github.com/FelixTrask/arproject',
+    private: true, // repo is private on GitHub: don't link to a 404
     cover: 'ar',
     notes: '',
   },
@@ -71,7 +73,7 @@ export const projects = [
 export const skills = [
   { group: 'Languages', items: ['Python', 'C', 'C++', 'Java', 'JavaScript', 'MIPS assembly', 'Verilog'] },
   { group: 'Web', items: ['HTML', 'CSS', 'React'] },
-  { group: 'This site', items: ['React', 'Canvas 2D', 'Tailwind', 'Framer Motion', 'Git'] },
+  { group: 'This site', items: ['React', 'Canvas 2D', 'Tailwind', 'Framer Motion', 'Mona Sans'] },
 ];
 
 // 88x31 buttons living in /public/webgifs

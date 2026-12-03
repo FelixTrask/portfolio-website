@@ -16,8 +16,8 @@ module.exports = {
         'on-accent': token('on-accent'),
       },
       fontFamily: {
-        display: ['"Big Shoulders Display"', '"Arial Narrow"', 'sans-serif'],
-        sans: ['"Atkinson Hyperlegible Next"', '"Atkinson Hyperlegible"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        display: ['"Mona Sans"', 'ui-sans-serif', 'sans-serif'],
+        sans: ['"Mona Sans"', 'ui-sans-serif', 'sans-serif'],
         mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
       maxWidth: {

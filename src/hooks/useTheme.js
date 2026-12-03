@@ -4,7 +4,7 @@ import { createContext, createElement, useCallback, useContext, useEffect, useSt
 const ThemeContext = createContext(null);
 
 const readInitial = () =>
-  document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+  document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
 
 export function ThemeProvider({ children }) {
   const [theme, setTheme] = useState(readInitial);
@@ -13,17 +13,17 @@ export function ThemeProvider({ children }) {
     document.documentElement.setAttribute('data-theme', theme);
     document
       .querySelectorAll('meta[name="theme-color"]')
-      .forEach((m) => m.setAttribute('content', theme === 'dark' ? '#12352E' : '#E2EADC'));
+      .forEach((m) => m.setAttribute('content', theme === 'dark' ? '#1C1C1E' : '#F5F5F7'));
   }, [theme]);
 
   // Follow the OS setting until the visitor picks a theme explicitly.
   useEffect(() => {
-    const mq = window.matchMedia('(prefers-color-scheme: light)');
+    const mq = window.matchMedia('(prefers-color-scheme: dark)');
     const onChange = (e) => {
       try {
         if (localStorage.getItem('theme')) return;
       } catch {}
-      setTheme(e.matches ? 'light' : 'dark');
+      setTheme(e.matches ? 'dark' : 'light');
     };
     mq.addEventListener('change', onChange);
     return () => mq.removeEventListener('change', onChange);

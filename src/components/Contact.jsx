@@ -1,29 +1,84 @@
 // src/components/Contact.jsx
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import { profile } from '../data/content';
-import { useCopyEmail } from '../hooks/useToast';
-import { External, SectionTitle } from './ui';
+import { Band, External, SectionTitle } from './ui';
+
+async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    // Older browsers / denied permission: fall back to a hidden textarea.
+    const ta = Object.assign(document.createElement('textarea'), { value: text });
+    ta.style.cssText = 'position:fixed;opacity:0';
+    document.body.appendChild(ta);
+    ta.select();
+    const ok = document.execCommand('copy');
+    ta.remove();
+    return ok;
+  }
+}
+
+// The button itself confirms the copy, right where you clicked, then resets.
+function CopyButton({ text }) {
+  const [state, setState] = useState('idle'); // idle | copied | failed
+  const timer = useRef();
+  useEffect(() => () => clearTimeout(timer.current), []);
+
+  const onClick = async () => {
+    const ok = await copyText(text);
+    setState(ok ? 'copied' : 'failed');
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => setState('idle'), 1800);
+  };
+
+  const label = { idle: 'Copy email', copied: 'Copied', failed: 'Copy failed' }[state];
+  return (
+    <motion.button
+      layout
+      type="button"
+      onClick={onClick}
+      className="btn-primary overflow-hidden"
+      transition={{ type: 'spring', stiffness: 500, damping: 35 }}
+    >
+      <AnimatePresence mode="popLayout" initial={false}>
+        <motion.span
+          key={state}
+          initial={{ y: 14, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          exit={{ y: -14, opacity: 0 }}
+          transition={{ type: 'spring', stiffness: 600, damping: 36 }}
+          className="inline-flex items-center gap-1.5"
+        >
+          {state === 'copied' && <span aria-hidden="true">✓</span>}
+          {label}
+        </motion.span>
+      </AnimatePresence>
+      <span className="sr-only" aria-live="polite">
+        {state === 'copied' ? 'Email address copied to clipboard' : ''}
+      </span>
+    </motion.button>
+  );
+}
 
 export default function Contact() {
-  const copyEmail = useCopyEmail(profile.email);
   return (
-    <section id="contact" className="pb-28 pt-24 md:pb-40 md:pt-32">
-      <SectionTitle>Say hello</SectionTitle>
-      <p className="mt-6 max-w-[48ch] text-lg">
+    <Band id="contact" tone="surface">
+      <SectionTitle>Say hello.</SectionTitle>
+      <p className="mt-5 max-w-[46ch] text-lg text-muted">
         Collaborations, questions, or something cool you're making. My inbox is open.
       </p>
       <a
         href={`mailto:${profile.email}`}
-        className="mt-10 block break-all font-display text-[11vw] font-extrabold uppercase leading-[0.9] decoration-accent decoration-[6px] underline-offset-[10px] hover:underline md:text-[7.5vw] lg:text-[6.5rem]"
+        className="mt-12 block break-all font-display text-[10.5vw] font-extrabold leading-[0.95] tracking-[-0.035em] [font-stretch:75%] decoration-accent decoration-[5px] underline-offset-[12px] hover:underline md:text-[min(8.5vw,7.5rem)]"
       >
         {profile.email}
       </a>
-      <div className="mt-8 flex flex-wrap items-center gap-6">
-        <button type="button" onClick={copyEmail} className="btn">
-          Copy email
-        </button>
+      <div className="mt-10 flex flex-wrap items-center gap-6">
+        <CopyButton text={profile.email} />
         <External href={profile.githubUrl}>GitHub</External>
       </div>
-    </section>
+    </Band>
   );
 }

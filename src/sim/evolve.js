@@ -32,9 +32,10 @@ function gauss() {
 }
 
 /**
- * Rasterise words onto an offscreen canvas and sample filled pixels on a grid.
- * words: [{ text, font, x, y }] with y the alphabetic baseline, all in CSS px.
- * The grid step grows until there are at most maxN points.
+ * Rasterise text onto an offscreen canvas and sample filled pixels on a grid.
+ * words: [{ text, font, x, y, stretch?, sx? }] with y the alphabetic baseline,
+ * all in CSS px. stretch is a canvas fontStretch keyword; sx squeezes the glyph
+ * horizontally. The grid step grows until there are at most maxN points.
  */
 export function sampleTargets(words, w, h, maxN) {
   const W = Math.max(1, Math.ceil(w));
@@ -46,8 +47,13 @@ export function sampleTargets(words, w, h, maxN) {
   ctx.fillStyle = '#000';
   ctx.textBaseline = 'alphabetic';
   for (const wd of words) {
-    ctx.font = wd.font;
-    ctx.fillText(wd.text, wd.x, wd.y);
+    ctx.save();
+    ctx.font = wd.font; // resets fontStretch, so set it after
+    if (wd.stretch && 'fontStretch' in ctx) ctx.fontStretch = wd.stretch;
+    ctx.translate(wd.x, wd.y);
+    if (wd.sx) ctx.scale(wd.sx, 1);
+    ctx.fillText(wd.text, 0, 0);
+    ctx.restore();
   }
   const data = ctx.getImageData(0, 0, W, H).data;
 
