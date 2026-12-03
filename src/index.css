@@ -1,14 +1,101 @@
 /* src/index.css */
-@import url("https://fonts.googleapis.com/css2?family=Roboto&display=swap");
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --font-roboto: "Roboto", sans-serif;
+/* Theme tokens: space-separated RGB so Tailwind can apply alpha.
+   "Potomac": river green, sea-foam, buoy orange. See DESIGN.md. */
+:root,
+[data-theme='dark'] {
+  --bg: 18 53 46; /* #12352E */
+  --surface: 26 66 57; /* #1A4239 */
+  --fg: 220 232 213; /* #DCE8D5 */
+  --muted: 143 174 159; /* #8FAE9F */
+  --accent: 255 106 61; /* #FF6A3D */
+  --accent-ink: 255 106 61;
+  --on-accent: 18 53 46;
+  color-scheme: dark;
 }
 
-body {
-  font-family: var(--font-roboto);
+[data-theme='light'] {
+  --bg: 226 234 220; /* #E2EADC */
+  --surface: 211 221 203; /* #D3DDCB */
+  --fg: 18 53 46; /* #12352E */
+  --muted: 63 95 83; /* #3F5F53 */
+  --accent: 226 80 31; /* #E2501F */
+  --accent-ink: 178 58 18; /* #B23A12, readable as text on the paper */
+  --on-accent: 255 255 255;
+  color-scheme: light;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-bg font-sans text-fg antialiased;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+
+  section[id] {
+    scroll-margin-top: 4.5rem;
+  }
+
+  ::selection {
+    @apply bg-accent text-on-accent;
+  }
+
+  :focus-visible {
+    @apply outline outline-2 outline-offset-4 outline-accent;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* Text link with an orange underline that draws in from the left. */
+  .link {
+    @apply relative inline-flex items-baseline gap-1 font-semibold text-fg;
+    padding-bottom: 2px;
+  }
+  .link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    background: rgb(var(--accent));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .link:hover::after,
+  .link:focus-visible::after,
+  .group:hover .link::after {
+    transform: scaleX(1);
+  }
+
+  /* Plain rectangular button, used sparingly. */
+  .btn {
+    @apply inline-flex items-center gap-2 rounded-[3px] border-2 border-fg px-4 py-2 text-sm font-semibold text-fg transition-colors duration-200 hover:bg-fg hover:text-bg disabled:pointer-events-none disabled:opacity-40 aria-pressed:bg-fg aria-pressed:text-bg;
+  }
+
+  .pixelated {
+    image-rendering: pixelated;
+  }
 }
