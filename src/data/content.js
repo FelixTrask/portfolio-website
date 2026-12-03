@@ -83,4 +83,7 @@ export const badges = [
   { src: 'webgifs/hasmile.gif', alt: 'Have a smile badge' },
   { src: 'webgifs/cssdif.gif', alt: 'CSS is difficult badge' },
   { src: 'webgifs/candybarsnow.gif', alt: 'Candy bar badge' },
+  { src: 'webgifs/anybrowser2.gif', alt: 'Viewable with any browser' },
+  { src: 'webgifs/no.gif', alt: "Don't click here! NO!" },
+  { src: 'webgifs/88by31.gif', alt: '88by31' },
 ];
