@@ -14,8 +14,8 @@ function Project({ project, live }) {
         <Cover />
       </div>
       <div className="md:col-span-6">
-        {/* The title opens up a little while you're playing with its demo. */}
-        <h3 className="font-display text-4xl font-bold leading-[1.04] tracking-[-0.03em] [font-stretch:87.5%] transition-[font-stretch] duration-500 ease-out group-focus-within:[font-stretch:100%] group-hover:[font-stretch:100%] md:text-[3.25rem]">
+        {/* While you're playing with its demo, an accent underline rises into place under the title. */}
+        <h3 className="font-display text-4xl font-bold leading-[1.12] tracking-[-0.03em] [font-stretch:87.5%] underline decoration-transparent decoration-[3px] underline-offset-[16px] transition-[text-decoration-color,text-underline-offset] duration-300 ease-out group-focus-within:decoration-accent group-focus-within:underline-offset-[6px] group-hover:decoration-accent group-hover:underline-offset-[6px] md:text-[3.25rem]">
           {project.title}
         </h3>
         <p className="mt-5 max-w-[52ch] text-lg text-fg/85">{project.blurb}</p>
